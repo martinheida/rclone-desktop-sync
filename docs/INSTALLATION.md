@@ -89,14 +89,14 @@ rclone lsf myremote:Cloud -R
 The controller checks recursively via `rclone lsjson` that both file listings consist of exactly one zero-byte file named `RCLONE_TEST`. It intentionally refuses populated pairs; the check ignores empty directories and relies on what the backend reports. It is not an atomic snapshot. Do not edit either directory while initializing.
 
 ```bash
-cloud-init --dry-run
+cloud-sync-init --dry-run
 cloud-log
 ```
 
 If the preview is successful and every intended endpoint is correct:
 
 ```bash
-cloud-init --apply
+cloud-sync-init --apply
 cloud-sync
 ```
 

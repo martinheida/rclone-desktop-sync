@@ -42,3 +42,16 @@ PASS export rejects symlinked destination inside sync tree
 PASS installer writes config, commands and units, not data or activation; reports missing PATH
 PASS reinstall refuses collision and preserves configuration
 ```
+
+## 0.1.1 — first CI feedback and local regression verification
+
+The first two GitHub Actions runner logs showed the controller cases passing but the installer correctly refusing to shadow an existing `cloud-init` on PATH. This was an application-command naming defect, not a synchronization failure. Both local regression tests now deliberately reproduce the relevant namespace conditions: the existing operating-system utility must remain untouched, and a real collision with `cloud-sync-init` must still fail closed.
+
+The full local suite passed **30 grouped checks** (the original 28 plus these two regression checks):
+
+```text
+PASS preexisting system cloud-init remains untouched
+PASS genuine cloud-sync-init collision still blocks fresh installation
+```
+
+No real synchronization occurred. The corrected GitHub-hosted CI run has not yet been observed.

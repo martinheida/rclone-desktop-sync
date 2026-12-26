@@ -22,7 +22,7 @@ The Python scripts create temporary homes, configurations, mock binaries and pro
 | Review robustness | Failed listing/preview, timeout, unexpected response, missing desktop |
 | Installer | Fresh isolated installation with fake dependencies, missing PATH hint, no activation or file operation, collision refusal |
 
-These are grouped scenarios (not a statistically meaningful coverage percentage). The public packaging run completed 28 PASS groups in the isolated suites. Bash syntax checks are included. GitHub Actions uses only standard runner tools and deliberately mocks rclone rather than requiring credentials. The workflow has not yet been executed on GitHub as of this packaging run.
+These are grouped scenarios (not a statistically meaningful coverage percentage). The public packaging run completed 28 PASS groups in the isolated suites. Bash syntax checks are included. GitHub Actions uses only standard runner tools and deliberately mocks rclone rather than requiring credentials. The original packaging run preceded GitHub CI. The first Ubuntu CI runs later exposed a name collision with the system utility `cloud-init`. Version 0.1.1 renames the initializer and adds regression tests (including a deliberate preexisting `cloud-init` executable). The corrected CI run must still be confirmed on GitHub.
 
 The packaging execution environment had Debian's rclone v1.60.1-DEV, lacking the required bisync backup flags, so no genuine public-version rclone transfer was attempted there. Real backend and GUI verification remain outstanding.
 

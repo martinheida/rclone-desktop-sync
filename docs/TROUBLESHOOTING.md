@@ -18,6 +18,10 @@ export PATH="$HOME/.local/bin:$PATH"
 
 Do not blindly append duplicate definitions. New login shells can also read a distribution-specific profile. Alternatively use `~/.local/bin/cloud-status` directly. If commands are missing from disk, inspect installer output and collision checks.
 
+## Installer: "Command already in PATH: cloud-init"
+
+The 0.1.0 public preview used an unfortunate command name: Ubuntu and many cloud images already include the unrelated system provisioning utility `cloud-init`. The installer correctly refused to shadow it. Use 0.1.1 or later, where the controller's initialization command is `cloud-sync-init`. Do **not** remove, disable, or modify the operating-system utility. Real conflicts with the new project command names still stop installation.
+
 ## Login fails / no remote
 
 Check `rclone listremotes` and `rclone lsd myremote:`. STRATO customer-account credentials and HiDrive file-user credentials may differ. Use official provider password recovery if necessary. With desktop OAuth, browser authorization generally uses the auto-configuration flow. Do not paste rclone.conf, tokens, browser authentication URLs, or secret environment values into an issue/AI chat. If exposed, revoke with the provider; a new token does not necessarily invalidate an old refresh token.
@@ -28,7 +32,7 @@ Check `rclone version` and `rclone bisync --help`. The original distro package w
 
 ## "Missing prior Path1 or Path2 listings" / critical error
 
-A dry run does not initialize a normal baseline. For a **new marker-only pair**, follow `cloud-init --dry-run` and `cloud-init --apply`; do not use initialization for existing/populated data. If an initialized pair has missing/corrupt listings, pause, let any active job finish, preserve logs and the profile work directory and take independent snapshots/backups of **both** trees. Consult rclone bisync's official recovery documentation. Do not set automatic `--resync` or remove state markers to bypass an error; resync may resurrect deletions or resolve conflicts differently. The public initializer deliberately blocks repeated or incomplete applies.
+A dry run does not initialize a normal baseline. For a **new marker-only pair**, follow `cloud-sync-init --dry-run` and `cloud-sync-init --apply`; do not use initialization for existing/populated data. If an initialized pair has missing/corrupt listings, pause, let any active job finish, preserve logs and the profile work directory and take independent snapshots/backups of **both** trees. Consult rclone bisync's official recovery documentation. Do not set automatic `--resync` or remove state markers to bypass an error; resync may resurrect deletions or resolve conflicts differently. The public initializer deliberately blocks repeated or incomplete applies.
 
 ## Moves blocked, or clicking No blocks further runs
 

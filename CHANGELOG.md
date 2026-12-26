@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — initializer command namespace fix
+
+- Renamed the application's initializer from `cloud-init` to `cloud-sync-init`. The former name collides with the existing operating-system provisioning tool on Ubuntu, as discovered by the first GitHub Actions runs. The installer deliberately refused to shadow it.
+- Updated help messages, documentation and tests. Added regression checks for a preexisting system `cloud-init` and an actual collision with the new command name. The existing collision protection remains enabled.
+- Existing private installations are unchanged; no sync state or data migration is part of this fix. The corrected GitHub workflow run still needs confirmation.
+
 ## 0.1.0 — initial public preview
 
 - Extracted a portable public project from the iterative private v2.2 prototype.

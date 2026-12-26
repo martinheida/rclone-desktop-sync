@@ -72,7 +72,7 @@ with tempfile.TemporaryDirectory() as t:
     for name, body in (("rclone", RCLONE), ("zenity", ZENITY), ("notify-send", NOTIFY)):
         path = bin / name
         path.write_text(body); path.chmod(0o700)
-    for name in ("cloud-init", "cloud-sync", "cloud-force", "cloud-preview", "cloud-review"):
+    for name in ("cloud-sync-init", "cloud-sync", "cloud-force", "cloud-preview", "cloud-review"):
         (bin / name).symlink_to(SCRIPT)
     env = dict({k:v for k,v in os.environ.items() if not k.startswith("RCLONE_")}, HOME=str(home), PATH=f"{bin}:{pathlib.Path(sys.executable).parent}:/usr/bin:/bin", DISPLAY=":fake",
                CALLS=str(temp/"calls"), DIALOGS=str(temp/"dialogs"), NOTICES=str(temp/"notices"),
@@ -182,18 +182,18 @@ with tempfile.TemporaryDirectory() as t:
     assert count("calls")==0
     print("PASS normal and force require deliberate initialization")
 
-    reset(initialized=False); run("cloud-init", "init", ok=False, args=("--apply",))
+    reset(initialized=False); run("cloud-sync-init", "init", ok=False, args=("--apply",))
     assert count("calls")==0
-    run("cloud-init", "init", args=("--dry-run",))
+    run("cloud-sync-init", "init", args=("--dry-run",))
     assert (state/"init-preview-ok").exists() and not (state/"initialized").exists()
-    run("cloud-init", "init", args=("--apply",))
+    run("cloud-sync-init", "init", args=("--apply",))
     assert (state/"initialized").exists()
     prior=count("calls")
-    run("cloud-init", "init", ok=False, args=("--apply",))
+    run("cloud-sync-init", "init", ok=False, args=("--apply",))
     assert count("calls")==prior
     print("PASS empty-pair preview and explicit initialization; no reinitialization")
 
-    reset(initialized=False); run("cloud-init", "init_populated", ok=False, args=("--dry-run",))
+    reset(initialized=False); run("cloud-sync-init", "init_populated", ok=False, args=("--dry-run",))
     assert not any(c.startswith("bisync ") for c in calls().splitlines())
     print("PASS initialization rejects populated pair")
 

@@ -2,11 +2,11 @@
 set -euo pipefail
 umask 077
 
-# rclone-desktop-sync, public preview 0.1.0; derived from private v2.2.
+# rclone-desktop-sync, public preview 0.1.1; derived from private v2.2.
 HERE=$(dirname -- "$(readlink -f -- "$0")")
 BASE="$HOME/.local/state/rclone-desktop-sync"
 case "$(basename "$0")" in
-    cloud-init) mode=init ;;
+    cloud-sync-init) mode=init ;;
     cloud-force) mode=force ;;
     cloud-preview) mode=preview ;;
     cloud-review) mode=review ;;
@@ -31,7 +31,7 @@ if [[ "$mode" == init ]]; then
     case "${1:-}" in
         --dry-run) init_action=preview; shift ;;
         --apply) init_action=apply; shift ;;
-        *) echo "Usage: cloud-init --dry-run | --apply (empty pair only)" >&2; exit 2 ;;
+        *) echo "Usage: cloud-sync-init --dry-run | --apply (empty pair only)" >&2; exit 2 ;;
     esac
 fi
 if (( $# )); then echo "No additional arguments allowed." >&2; exit 2; fi
@@ -146,12 +146,12 @@ if [[ "$mode" == init ]]; then
         empty_pair || exit 2
         if run_sync "$PREVIEW_LOG" 10 --resync --dry-run; then
             touch "$INIT_PREVIEW"
-            echo "Preview complete. Inspect cloud-log, then run cloud-init --apply."
+            echo "Preview complete. Inspect cloud-log, then run cloud-sync-init --apply."
             exit 0
         fi
         exit 1
     fi
-    [[ -f "$INIT_PREVIEW" ]] || { echo "Run cloud-init --dry-run first." >&2; exit 2; }
+    [[ -f "$INIT_PREVIEW" ]] || { echo "Run cloud-sync-init --dry-run first." >&2; exit 2; }
     empty_pair || exit 2
     touch "$INIT_ATTEMPT"
     rm -f -- "$INIT_PREVIEW"

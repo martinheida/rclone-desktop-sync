@@ -4,7 +4,7 @@
 
 Synchronize a deliberately chosen local directory with a directory on a named rclone remote. Keep recoverable counterpart copies when files are removed by synchronization, handle large reorganizations interactively, and run in the background without a proprietary desktop client.
 
-**Status: experimental public preview (0.1.0).** The original private implementation was used successfully on Linux Mint 22.3 with STRATO HiDrive and rclone 1.76.1. The portable public variant has passed isolated controller and installer tests, but has **not yet been verified end to end on that notebook or across Linux distributions and cloud providers**. Treat this as a small engineering project, not a production-ready backup product.
+**Status: experimental public preview (0.1.1).** The original private implementation was used successfully on Linux Mint 22.3 with STRATO HiDrive and rclone 1.76.1. The portable public variant has passed isolated controller and installer tests, but has **not yet been verified end to end on that notebook or across Linux distributions and cloud providers**. Treat this as a small engineering project, not a production-ready backup product.
 
 > [!WARNING]
 > Bidirectional synchronization can propagate deletions, overwrites and conflicts. The deletion guard, access marker and backup directories reduce certain risks but do not guarantee against data loss. Make an independent backup and start with **new, empty test directories**, never a valuable existing tree. Do not use this with an existing bisync pair without a reviewed migration plan. Read the [safety model](docs/ARCHITECTURE.md#safety-model) and [rclone bisync manual](https://rclone.org/bisync/).
@@ -37,10 +37,10 @@ This is a wrapper around rclone, not a replacement for its synchronization engin
 | `cloud-backup` | Open the local backup directory |
 | `cloud-pause` | Stop timer scheduling; does not kill a running job |
 | `cloud-resume` | Start timer scheduling again; does not enable autostart |
-| `cloud-init --dry-run` | Preview creation of a baseline for a new, empty pair |
-| `cloud-init --apply` | Explicitly create that baseline after the successful preview |
+| `cloud-sync-init --dry-run` | Preview creation of a baseline for a new, empty pair |
+| `cloud-sync-init --apply` | Explicitly create that baseline after the successful preview |
 
-These are shell commands, **not** systemd services. Manual sync/preview/force commands coordinate with the background job through the same lock. You need not pause the timer for them. If in doubt, use `cloud-review` or `cloud-preview` rather than forcing changes.
+These are shell commands, **not** systemd services. The initializer is named `cloud-sync-init` (not `cloud-init`, which is an unrelated operating-system provisioning tool). Manual sync/preview/force commands coordinate with the background job through the same lock. You need not pause the timer for them. If in doubt, use `cloud-review` or `cloud-preview` rather than forcing changes.
 
 ## Install from source
 
@@ -79,11 +79,11 @@ See [Installation](docs/INSTALLATION.md) for all steps. The commands below assum
 5. With a **new empty local directory and new empty remote directory**, prepare matching empty `RCLONE_TEST` files on both sides, as explained in [Initialization](docs/INSTALLATION.md#4-initialize-a-new-empty-pair). Then:
 
    ```bash
-   cloud-init --dry-run
+   cloud-sync-init --dry-run
    cloud-log
    # Only if the preview is appropriate and both directories are still empty
    # except for the marker:
-   cloud-init --apply
+   cloud-sync-init --apply
    cloud-sync
    ```
 

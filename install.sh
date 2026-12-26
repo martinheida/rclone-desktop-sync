@@ -16,7 +16,7 @@ BIN="$HOME/.local/bin"
 LIB="$HOME/.local/lib/rclone-desktop-sync"
 UNITS="$HOME/.config/systemd/user"
 CONF="$HOME/.config/rclone-desktop-sync"
-COMMANDS=(cloud-init cloud-sync cloud-force cloud-preview cloud-review cloud-status cloud-log cloud-pause cloud-resume cloud-backup)
+COMMANDS=(cloud-sync-init cloud-sync cloud-force cloud-preview cloud-review cloud-status cloud-log cloud-pause cloud-resume cloud-backup)
 # No silent updates, migrations, or collision with a preexisting setup.
 for p in "$LIB" "$UNITS/cloud-sync.service" "$UNITS/cloud-sync.timer" "$BIN/cloud-sync.sh"; do
     if [[ -e "$p" || -L "$p" ]]; then echo "Existing installation/collision: $p" >&2; exit 1; fi
