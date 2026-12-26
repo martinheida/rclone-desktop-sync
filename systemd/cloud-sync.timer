@@ -1,0 +1,10 @@
+[Unit]
+Description=Run rclone desktop synchronization every five minutes
+
+[Timer]
+OnStartupSec=1min
+OnUnitInactiveSec=5min
+Unit=cloud-sync.service
+
+[Install]
+WantedBy=timers.target

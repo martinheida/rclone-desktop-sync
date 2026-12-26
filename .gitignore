@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.log
+*.zip
+*.tar.gz
+config.json
+rclone.conf
+.env
+.env.*
+*.token
+cloud-preview-*.txt
+Cloud-sync-preview-*.txt
+.state/
+dist/

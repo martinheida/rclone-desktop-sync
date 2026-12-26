@@ -1,0 +1,6 @@
+[Unit]
+Description=Rclone desktop synchronization
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/lib/rclone-desktop-sync/cloud-sync.sh

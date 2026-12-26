@@ -1,0 +1,6 @@
+{
+  "local": "~/cloud",
+  "remote": "myremote:Cloud",
+  "local_backup": "~/.local/share/cloud-backup",
+  "remote_backup": "myremote:Cloud-Backup"
+}
